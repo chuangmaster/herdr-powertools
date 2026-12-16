@@ -267,34 +267,42 @@ export default class ProcessExplorer extends View {
   }
 
   settingsPanel(t, tr, p) {
-    const label = (text) => div().w(72).flex_none().text_size(11.5).text_color(t.dim).child(text);
+    // Each setting is a label with its choices on the line below, so a narrow panel
+    // wraps the choices under each other and never beside the label.
+    const label = (text) => div().text_size(11).text_color(t.dim).child(text);
+    const choices = (chips) => h_flex().gap(6).items_center().flex_wrap().children(chips);
+    const refreshNow = div()
+      .id("pm-refresh-now")
+      .px(6)
+      .py(1)
+      .rounded(5)
+      .text_size(11)
+      .text_color(t.muted)
+      .cursor_pointer()
+      .hover((s) => s.bg(t.hover).text_color(t.foreground))
+      .on_click((_e, cx) => {
+        cx.stop_propagation();
+        this.refresh(cx);
+      })
+      .child(`↻ ${tr.refreshNow}`);
     return v_flex()
       .p(10)
-      .gap(8)
+      .gap(10)
       .rounded(8)
       .border_1()
       .border_color(t.border)
       .bg(t.surface)
       .child(
-        h_flex().gap(6).items_center().flex_wrap()
-          .child(label(tr.interval))
-          .children(
-            INTERVALS.map((sec) =>
-              this.chip(t, `iv-${sec}`, sec ? tr.seconds(sec) : tr.paused, p.intervalSec === sec, () => setPref({ intervalSec: sec }))),
-          ),
+        v_flex().gap(5)
+          .child(h_flex().items_center().justify_between().child(label(tr.interval)).child(refreshNow))
+          .child(choices(INTERVALS.map((sec) =>
+            this.chip(t, `iv-${sec}`, sec ? tr.seconds(sec) : tr.paused, p.intervalSec === sec, () => setPref({ intervalSec: sec }))))),
       )
       .child(
-        h_flex().gap(6).items_center().flex_wrap()
+        v_flex().gap(5)
           .child(label(tr.overview))
-          .children(
-            OVERVIEWS.map((kind) =>
-              this.chip(t, `ov-${kind}`, tr[`overview${kind[0].toUpperCase()}${kind.slice(1)}`], p.overview === kind, () => setPref({ overview: kind }))),
-          ),
-      )
-      .child(
-        h_flex().gap(6).items_center()
-          .child(label(""))
-          .child(this.button(t, "pm-refresh-now", `↻ ${tr.refreshNow}`, t.muted, (cx) => this.refresh(cx))),
+          .child(choices(OVERVIEWS.map((kind) =>
+            this.chip(t, `ov-${kind}`, tr[`overview${kind[0].toUpperCase()}${kind.slice(1)}`], p.overview === kind, () => setPref({ overview: kind }))))),
       );
   }
 
