@@ -1,6 +1,6 @@
 # Herdr Power Tools
 
-> **這是繁體中文翻譯。** 原文是英文的 [README.md](../README.md)（English），以原文為準；各功能的詳細說明頁也有中文版，在 [docs/zh-TW/](../docs/zh-TW/)。這個 repo 是 [stefanoginella/herdr-powertools](https://github.com/stefanoginella/herdr-powertools) 的 fork，`zc` 分支多了 Process Explorer 面板和 `zc-powertool` 版面，差異與安裝方式見 [zc/README.md](../zc/README.md)。
+> **這是繁體中文翻譯。** 原文是英文的 [README.md](../README.md)（English），以原文為準；各功能的詳細說明頁也有中文版，在 [docs/zh-TW/](../docs/zh-TW/)。這個 repo 是 [stefanoginella/herdr-powertools](https://github.com/stefanoginella/herdr-powertools) 的 fork，`zc` 分支多了 [Process Explorer](#process-explorer) 面板和 `zc-powertool` 版面，差異與安裝方式見 [zc/README.md](../zc/README.md)。
 
 ## agent 寫程式的時候，你離程式碼不遠。
 
@@ -25,6 +25,7 @@ Power Tools 為 [Herdr](https://herdr.dev) 加上編輯器、專案搜尋和 Git
 | [Agent Usage](../docs/zh-TW/usage.md) | 跨機器追蹤訂閱額度、token 用量和花費 | `agent-usage` |
 | [Spaces 側欄](../docs/zh-TW/spaces-sidebar.md) | 把 space 分組、看 agent 動態、開啟本機 DDEV 服務 | `spaces-sidebar` |
 | [Machine Stats](../docs/zh-TW/machine-stats.md) | 每台機器的 CPU、GPU、RAM、磁碟、功耗和溫度，顯示在側欄的機器名稱下方 | `machine-stats` |
+| [Process Explorer](../packages/process-explorer/README.md) | 列出每個 process 的 CPU、記憶體和監聽的 port，可搜尋並終止。**此 fork 新增** | `process-explorer` |
 | [Agents 側欄](../docs/zh-TW/unread-agents.md) | 追蹤任務、釘選 agent、把閒置的 agent 標為未讀 | `mark-agents-unread` |
 | [Database Explorer](../docs/zh-TW/database-explorer.md) | 瀏覽本機資料表、審查 SQL 寫入。需要 Go helper | `database-explorer` |
 | [Git Panel](../docs/zh-TW/git-panel.md) | commit 歷史、refs、分支審查和日常 Git 操作 | `git-panel` |
@@ -76,6 +77,20 @@ Power Tools 為 [Herdr](https://herdr.dev) 加上編輯器、專案搜尋和 Git
 在側欄的每台機器底下顯示它有多忙：CPU、GPU、RAM 和磁碟，還有功耗和溫度。這台電腦和每台連線的機器（macOS、Linux 或 Windows）都會讀取，Herdr 在前景時每 10 秒一次，其他機器上不需要安裝任何東西。[每個數字的意義與限制](../docs/zh-TW/machine-stats.md)
 
 ![Spaces 側欄：This computer 底下的 CPU、GPU、RAM 和 SSD 數字、功耗和溫度](../docs/images/machine-stats.webp)
+
+### Process Explorer
+
+*這是此 fork 新增的功能，原版沒有。*
+
+**誰占用了這個 port？誰在吃 CPU？** 右側面板列出這台電腦的每個 process，以及它的 CPU、記憶體和正在監聽的 port。選一個就能把它關掉。
+
+- **搜尋：** 輸入名稱、PID 或 port 來篩選。輸入 `:5173` 這種寫法只比對 port，找出占用某個 port 的 process 最快。
+- **排序和篩選：** 依 **CPU**、**Memory** 或 **Port** 排序，**With ports only** 只留下有在監聽 port 的 process。
+- **結束 process：** 點一列選取它，再選 **Terminate**（請它自己結束）或 **Force kill**（強制結束）。
+- **只補上 Machine Stats 沒有的：** 清單上方的一行顯示 Load、Swap 和記憶體壓力（Pressure），數值偏高時會變色。CPU 和 RAM 的總量請看側欄的 Machine Stats。齒輪裡的 **Overview** 可以換成完整的 CPU／記憶體卡片（**Full**），或關掉（**Off**）。
+- **更新頻率：** 齒輪裡的 **Refresh every** 可選 1 到 30 秒或 **Paused**，**Refresh now** 立即更新。面板沒有顯示時不會在背景更新。
+
+在 `zc-powertool` 版面裡，按分頁列右上角的 **Processes** 按鈕開啟或關閉。它只讀這台電腦，不讀遠端機器；程式裡有 macOS、Linux 和 Windows 三種平台的讀取方式。[Process Explorer 的說明](../packages/process-explorer/README.md)（英文）
 
 ### Agents 側欄
 
