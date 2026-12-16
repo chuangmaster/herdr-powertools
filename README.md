@@ -1,5 +1,7 @@
 # Herdr Power Tools
 
+> **This is a fork.** The `zc` branch adds Process Explorer, a panel of CPU, memory, processes and ports, and the `zc-powertool` layout that shows it, with one person's keys and settings. What differs and how to install it: [zc/README.md](zc/README.md) (繁體中文). This README in Traditional Chinese: [.github/README.md](.github/README.md), which is what the repository page shows. The original is [stefanoginella/herdr-powertools](https://github.com/stefanoginella/herdr-powertools); everything below is its README, unchanged.
+
 ## Stay close to the code while agents write it.
 
 Power Tools adds an editor, project search and Git review to [Herdr](https://herdr.dev), so you can stop switching to VS Code to see what the agents did. Install the whole workspace or pick the tools you need.

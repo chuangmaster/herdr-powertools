@@ -48,3 +48,14 @@ This repository also includes the icons of Material Icon Theme
 - packages/file-explorer/mods/file-explorer/icons/*.svg are unmodified copies of its icons, and
   packages/file-explorer/mods/file-explorer/icons/map.js is generated from its manifest. Its license
   is in packages/file-explorer/mods/file-explorer/icons/LICENSE.
+
+Changes in this fork (the `zc` branch, 2026):
+
+- packages/process-explorer/ is new.
+- packages/hide-names/mods/tabs-names/panels.js has one added toolbar entry, `processes`.
+- layouts/zc-powertool.json is a modified copy of layouts/herdr-powertools.json: a `processes`
+  block in the panel stack, and its title.
+- zc/ is new: one person's keys.json (a modified copy of the root keys.json), settings and scripts.
+- README.md has a note added under its title. .gitignore tracks the new layout.
+- .github/README.md is new: a Traditional Chinese translation of README.md.
+- docs/zh-TW/ is new: Traditional Chinese translations of the feature pages in docs/.

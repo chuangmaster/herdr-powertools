@@ -1,0 +1,19 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "minimum_contrast": 1,
+  "appearance": "dark",
+  "layouts": {
+    "herdr-powertools": {
+      "pane_gaps": "off"
+    },
+    "my-powertools": {
+      "pane_gaps": "off"
+    },
+    "zc-powertool": {
+      "pane_gaps": "off"
+    }
+  }
+}
