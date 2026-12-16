@@ -6,6 +6,8 @@ const definitions = [
   { id: "changes", label: "Changes", icon: "mods/changes/changes.svg", width: 86, workspace: true,
     variant: { mod: "git-panel", label: "Git", width: 54 } },
   { id: "database", mod: "database-explorer", label: "Databases", icon: "mods/database-explorer/database.svg", width: 102 },
+  // zc fork: the Processes panel (packages/process-explorer), shown where a layout has a `processes` block.
+  { id: "processes", mod: "process-explorer", label: "Processes", icon: "mods/workspace-chrome/monitor.svg", width: 102 },
 ];
 
 export function panelTools(body, workspace) {
